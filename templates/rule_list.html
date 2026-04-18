@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}规则库管理 - 质控标准CSP拦截引擎{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">📋 规则库列表</div>
+
+    <div id="loading" class="loading show">
+        <div class="spinner"></div>
+        <p>加载规则库...</p>
+    </div>
+
+    <div id="errorAlert" class="alert alert-error" style="display:none;">
+        <span></span>
+    </div>
+
+    <div id="resultSection" class="result-section">
+        <div class="summary-stats">
+            <div class="stat-item">
+                <div id="diseaseCount" class="stat-value">0</div>
+                <div class="stat-label">病种数</div>
+            </div>
+            <div class="stat-item">
+                <div id="constraintCount" class="stat-value">0</div>
+                <div class="stat-label">规则数</div>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>规则ID</th>
+                        <th>病种</th>
+                        <th>约束类型</th>
+                        <th>严重程度</th>
+                        <th>描述</th>
+                        <th>禁忌药品</th>
+                    </tr>
+                </thead>
+                <tbody id="rulesBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    const loading = document.getElementById('loading');
+    const resultSection = document.getElementById('resultSection');
+    const errorAlert = document.getElementById('errorAlert');
+
+    try {
+        const response = await fetch('/api/rules');
+        const result = await response.json();
+
+        loading.classList.remove('show');
+
+        if (result.success) {
+            displayRules(result);
+            resultSection.classList.add('show');
+        } else {
+            errorAlert.querySelector('span').textContent = result.message || '加载失败';
+            errorAlert.classList.add('show');
+        }
+    } catch (err) {
+        loading.classList.remove('show');
+        errorAlert.querySelector('span').textContent = '请求失败: ' + err.message;
+        errorAlert.classList.add('show');
+    }
+
+    function displayRules(result) {
+        const rules = result.rules || [];
+        const diseases = new Set(rules.map(r => r.disease_code));
+
+        document.getElementById('diseaseCount').textContent = diseases.size;
+        document.getElementById('constraintCount').textContent = rules.length;
+
+        const typeNames = {
+            'medication_contraindication': '用药禁忌',
+            'dosage_limit': '剂量上限',
+            'lab_value_conflict': '检验值冲突'
+        };
+
+        const severityNames = {
+            'critical': '严重',
+            'major': '主要',
+            'warning': '警告'
+        };
+
+        const tbody = document.getElementById('rulesBody');
+        tbody.innerHTML = '';
+
+        rules.forEach(function(r) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${r.constraint_id || ''}</td>
+                <td>${r.disease_code || ''}</td>
+                <td>${typeNames[r.constraint_type] || r.constraint_type || ''}</td>
+                <td><span class="severity-badge ${r.severity || 'warning'}">${severityNames[r.severity] || r.severity || ''}</span></td>
+                <td>${r.description || ''}</td>
+                <td>${(r.forbidden_items || []).join(', ')}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+});
+</script>
+{% endblock %}

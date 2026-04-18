@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ error_title | default('错误') }}{% endblock %} - 质控标准CSP拦截引擎</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-color);
+        }
+        .error-content {
+            text-align: center;
+            padding: 40px;
+            max-width: 500px;
+        }
+        .error-code {
+            font-size: 72px;
+            font-weight: bold;
+            color: var(--danger-color);
+            margin-bottom: 16px;
+        }
+        .error-title {
+            font-size: 24px;
+            color: var(--text-color);
+            margin-bottom: 16px;
+        }
+        .error-message {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+        .error-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 576px) {
+            .error-code {
+                font-size: 56px;
+            }
+            .error-title {
+                font-size: 20px;
+            }
+            .error-actions {
+                flex-direction: column;
+            }
+            .error-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">🏥 质控标准CSP拦截引擎</div>
+        <ul class="navbar-menu">
+            <li><a href="/" {% if request.path == '/' %}class="active"{% endif %}>医嘱验证</a></li>
+            <li><a href="/batch" {% if request.path == '/batch' %}class="active"{% endif %}>批量验证</a></li>
+            <li><a href="/rules" {% if request.path == '/rules' %}class="active"{% endif %}>规则库</a></li>
+            <li><a href="/stats" {% if request.path == '/stats' %}class="active"{% endif %}>统计看板</a></li>
+        </ul>
+    </nav>
+
+    <div class="error-page">
+        <div class="error-content">
+            <div class="error-code">{{ error_code | default('500') }}</div>
+            <h1 class="error-title">{{ error_title | default('服务器错误') }}</h1>
+            <p class="error-message">{{ error_message | default('抱歉，服务器发生了一个内部错误，请稍后再试。') }}</p>
+            <div class="error-actions">
+                <a href="/" class="btn btn-primary">返回首页</a>
+                <a href="javascript:history.back()" class="btn btn-secondary">返回上页</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

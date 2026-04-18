@@ -1,0 +1,11 @@
+python-constraint>=1.4.0
+click>=8.0.0
+flask>=2.3.0
+flask-socketio>=5.3.0
+python-socketio>=5.10.0
+eventlet>=0.33.0
+pandas>=2.0.0
+jsonschema>=4.17.0
+reportlab>=4.0.0
+fhir.resources>=7.0.0  # 可选：HL7 FHIR R4 支持（如不安装则降级为朴素解析）
+python-dotenv>=1.0.0

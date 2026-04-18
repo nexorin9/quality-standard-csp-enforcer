@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Logs
+logs/
+*.log
+
+# Data (运行时生成的文件)
+data/*.json
+data/*.jsonl
+data/*.csv
+data/samples/*.json
+
+# Mock data
+mock_data.json
+
+# Documentation
+*.md
+!requirements.txt
+
+# Cache
+.ruff_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Score (round metadata)
+score.json
+
+# Test output
+test_output.txt
+build.log
+test-output.log

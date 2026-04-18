@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}医嘱验证 - 质控标准CSP拦截引擎{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">📋 医嘱验证</div>
+
+    <div id="errorAlert" class="alert alert-error" style="display:none;">
+        <span></span>
+    </div>
+
+    <div id="successAlert" class="alert alert-success" style="display:none;">
+        <span></span>
+    </div>
+
+    <div id="wsStatus" class="alert alert-info" style="display:none;margin-bottom:16px;">
+        <span id="wsStatusText"></span>
+    </div>
+
+    <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">验证模式</label>
+        <div style="display:flex;gap:16px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="radio" name="verifyMode" value="http" checked style="width:auto;">
+                <span>HTTP API</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="radio" name="verifyMode" value="websocket" style="width:auto;">
+                <span>WebSocket 实时推送</span>
+            </label>
+        </div>
+    </div>
+
+    <form id="verifyForm" novalidate>
+        <div class="form-group">
+            <label class="form-label" for="patientId">患者ID <span class="text-danger">*</span></label>
+            <input type="text" id="patientId" class="form-control" placeholder="输入患者ID，如 P001" required>
+            <div class="invalid-feedback">请输入患者ID</div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="diseaseCode">诊断（单病种） <span class="text-danger">*</span></label>
+            <select id="diseaseCode" class="form-control" required>
+                <option value="">-- 选择病种 --</option>
+                <option value="I21.000" data-desc="ST段抬高型心肌梗死">ST段抬高型心肌梗死（I21.000）</option>
+                <option value="I21.101" data-desc="非ST段抬高型心肌梗死">非ST段抬高型心肌梗死（I21.101）</option>
+                <option value="Z01.801" data-desc="围手术期抗菌药物预防性使用">围手术期抗菌药物预防性使用（Z01.801）</option>
+                <option value="E11.900" data-desc="2型糖尿病">2型糖尿病（E11.900）</option>
+                <option value="K35.900" data-desc="急性阑尾炎穿孔后保守治疗">急性阑尾炎穿孔后保守治疗（K35.900）</option>
+                <option value="I50.900" data-desc="心力衰竭">心力衰竭（I50.900）</option>
+            </select>
+            <div class="invalid-feedback">请选择病种</div>
+        </div>
+
+        <div class="card" style="background-color:#fafafa;margin-top:16px;">
+            <div class="card-header">💊 医嘱信息</div>
+
+            <div id="ordersContainer">
+                <div class="order-item">
+                    <div class="form-group">
+                        <label class="form-label" for="drugName">药品名称 <span class="text-danger">*</span></label>
+                        <input type="text" id="drugName" class="form-control drug-name" placeholder="输入药品名称，如 华法林" required>
+                        <div class="invalid-feedback">请输入药品名称</div>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+                        <div class="form-group">
+                            <label class="form-label" for="dosage">剂量 <span class="text-danger">*</span></label>
+                            <input type="number" id="dosage" class="form-control dosage" placeholder="剂量数值" required min="0" step="any">
+                            <div class="invalid-feedback">请输入有效剂量</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="dosageUnit">单位</label>
+                            <select id="dosageUnit" class="form-control dosage-unit">
+                                <option value="mg">mg</option>
+                                <option value="g">g</option>
+                                <option value="ml">ml</option>
+                                <option value="片">片</option>
+                                <option value="支">支</option>
+                                <option value="U">U</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="route">给药途径</label>
+                            <select id="route" class="form-control route">
+                                <option value="口服">口服</option>
+                                <option value="静脉注射">静脉注射</option>
+                                <option value="静脉滴注">静脉滴注</option>
+                                <option value="皮下注射">皮下注射</option>
+                                <option value="肌内注射">肌内注射</option>
+                                <option value="外用">外用</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="background-color:#fafafa;margin-top:16px;">
+            <div class="card-header">🔬 患者检验状态（可选）</div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div class="form-group">
+                    <label class="form-label">eGFR (mL/min/1.73m²)</label>
+                    <input type="number" id="egfr" class="form-control" placeholder="肾小球滤过率，如 65" min="0" step="any">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">血清钾 (mmol/L)</label>
+                    <input type="number" id="potassium" class="form-control" step="0.1" placeholder="血清钾浓度，如 3.5" min="0" step="any">
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top:24px;text-align:center;">
+            <button type="submit" id="submitBtn" class="btn btn-primary">
+                <span id="submitBtnText">🔍 验证医嘱</span>
+            </button>
+            <button type="reset" class="btn btn-secondary">重置</button>
+        </div>
+    </form>
+</div>
+
+<div id="loading" class="loading">
+    <div class="spinner"></div>
+    <p>正在验证医嘱...</p>
+</div>
+
+<div id="resultSection" class="result-section">
+    <div class="card">
+        <div class="card-header">📊 验证结果</div>
+
+        <div class="summary-stats">
+            <div class="stat-item">
+                <div id="totalViolations" class="stat-value">0</div>
+                <div class="stat-label">违规总数</div>
+            </div>
+            <div class="stat-item">
+                <div id="criticalCount" class="stat-value" style="color:#ff4d4f;">0</div>
+                <div class="stat-label">严重</div>
+            </div>
+            <div class="stat-item">
+                <div id="majorCount" class="stat-value" style="color:#fa8c16;">0</div>
+                <div class="stat-label">主要</div>
+            </div>
+            <div class="stat-item">
+                <div id="warningCount" class="stat-value" style="color:#faad14;">0</div>
+                <div class="stat-label">警告</div>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>规则ID</th>
+                        <th>约束类型</th>
+                        <th>严重程度</th>
+                        <th>描述</th>
+                        <th>违规项目</th>
+                        <th>整改建议</th>
+                    </tr>
+                </thead>
+                <tbody id="violationsBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top:16px;text-align:right;">
+            <button onclick="window.print()" class="btn btn-secondary">🖨️ 打印</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

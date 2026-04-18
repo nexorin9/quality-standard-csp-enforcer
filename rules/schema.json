@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "单病种质控规则",
+  "description": "单病种质量管理考核标准规则库Schema",
+  "type": "object",
+  "required": ["disease_code", "disease_name", "description", "constraints"],
+  "properties": {
+    "disease_code": {
+      "type": "string",
+      "description": "疾病ICD-10编码"
+    },
+    "disease_name": {
+      "type": "string",
+      "description": "疾病名称"
+    },
+    "description": {
+      "type": "string",
+      "description": "质控规则描述"
+    },
+    "constraints": {
+      "type": "array",
+      "description": "约束列表",
+      "items": {
+        "$ref": "#/definitions/Constraint"
+      }
+    }
+  },
+  "definitions": {
+    "Constraint": {
+      "type": "object",
+      "required": ["constraint_id", "constraint_type", "severity", "description"],
+      "properties": {
+        "constraint_id": {
+          "type": "string",
+          "description": "约束唯一标识"
+        },
+        "constraint_type": {
+          "type": "string",
+          "enum": ["medication_contraindication", "dosage_limit", "lab_value_conflict", "time_window"],
+          "description": "约束类型：用药禁忌/剂量上限/检验值冲突/时间窗"
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["critical", "major", "warning"],
+          "description": "严重程度"
+        },
+        "description": {
+          "type": "string",
+          "description": "约束描述"
+        },
+        "forbidden_items": {
+          "type": "array",
+          "description": "禁止项目（药品编码/名称列表）",
+          "items": { "type": "string" }
+        },
+        "required_conditions": {
+          "type": "object",
+          "description": "触发条件（当满足何种诊断/检验条件时禁止）",
+          "properties": {
+            "diagnosis_codes": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "lab_conditions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "lab_test_name": { "type": "string" },
+                  "threshold": { "type": "number" },
+                  "comparison_op": {
+                    "type": "string",
+                    "enum": [">=", "<=", ">", "<", "==", "!="]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "applicable_drugs": {
+          "type": "array",
+          "description": "适用药品（与forbidden_items配合使用）",
+          "items": { "type": "string" }
+        },
+        "max_daily_dose": {
+          "type": "number",
+          "description": "最大日剂量（仅dosage_limit类型）"
+        },
+        "dose_unit": {
+          "type": "string",
+          "description": "剂量单位"
+        },
+        "time_window_hours": {
+          "type": "number",
+          "description": "时间窗口（小时）"
+        },
+        "recommendations": {
+          "type": "array",
+          "description": "整改建议",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}批量验证 - 质控标准CSP拦截引擎{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">📋 批量验证患者记录</div>
+
+    <div id="errorAlert" class="alert alert-error" style="display:none;">
+        <span></span>
+    </div>
+
+    <div id="successAlert" class="alert alert-success" style="display:none;">
+        <span></span>
+    </div>
+
+    <form id="batchForm">
+        <div class="form-group">
+            <label class="form-label">上传患者数据文件（JSON格式）</label>
+            <div class="file-upload" id="fileUpload">
+                <input type="file" id="fileInput" accept=".json">
+                <p>📁 点击选择JSON文件或拖拽文件到此处</p>
+                <p style="color:#999;font-size:12px;margin-top:8px;">支持格式：包含 patients 数组的 JSON</p>
+            </div>
+            <div id="fileName" style="margin-top:8px;color:#666;"></div>
+        </div>
+
+        <div id="fileContent" style="display:none;">
+            <div class="form-group">
+                <label class="form-label">预览数据</label>
+                <textarea id="jsonPreview" class="form-control" rows="10" readonly style="font-family:monospace;"></textarea>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">或者直接粘贴JSON数据</label>
+            <textarea id="jsonData" class="form-control" rows="10" placeholder='{"patients": [...]}'></textarea>
+        </div>
+
+        <div style="margin-top:24px;text-align:center;">
+            <button type="submit" class="btn btn-primary">🔍 开始批量验证</button>
+        </div>
+    </form>
+</div>
+
+<div id="loading" class="loading">
+    <div class="spinner"></div>
+    <p>正在批量验证...</p>
+</div>
+
+<div id="resultSection" class="result-section">
+    <div class="card">
+        <div class="card-header">📊 批量验证结果</div>
+
+        <div class="summary-stats">
+            <div class="stat-item">
+                <div id="totalPatients" class="stat-value">0</div>
+                <div class="stat-label">患者总数</div>
+            </div>
+            <div class="stat-item">
+                <div id="totalViolations" class="stat-value">0</div>
+                <div class="stat-label">违规总数</div>
+            </div>
+            <div class="stat-item">
+                <div id="patientsWithViolations" class="stat-value">0</div>
+                <div class="stat-label">有违规患者</div>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>患者ID</th>
+                        <th>诊断</th>
+                        <th>违规数</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="patientsBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fileUpload = document.getElementById('fileUpload');
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+    const fileContent = document.getElementById('fileContent');
+    const jsonPreview = document.getElementById('jsonPreview');
+    const jsonData = document.getElementById('jsonData');
+    const batchForm = document.getElementById('batchForm');
+    const loading = document.getElementById('loading');
+    const resultSection = document.getElementById('resultSection');
+    const errorAlert = document.getElementById('errorAlert');
+    const successAlert = document.getElementById('successAlert');
+
+    // 文件上传处理
+    fileUpload.addEventListener('click', function() {
+        fileInput.click();
+    });
+
+    fileUpload.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        fileUpload.style.borderColor = '#1890ff';
+    });
+
+    fileUpload.addEventListener('dragleave', function() {
+        fileUpload.style.borderColor = '#e8e8e8';
+    });
+
+    fileUpload.addEventListener('drop', function(e) {
+        e.preventDefault();
+        fileUpload.style.borderColor = '#e8e8e8';
+        const file = e.dataTransfer.files[0];
+        if (file) handleFile(file);
+    });
+
+    fileInput.addEventListener('change', function() {
+        if (this.files[0]) handleFile(this.files[0]);
+    });
+
+    function handleFile(file) {
+        fileName.textContent = '已选择: ' + file.name;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                jsonPreview.value = JSON.stringify(data, null, 2);
+                jsonData.value = JSON.stringify(data);
+                fileContent.style.display = 'block';
+            } catch (err) {
+                alert('JSON格式错误: ' + err.message);
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    // 表单提交
+    batchForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        resultSection.classList.remove('show');
+        errorAlert.classList.remove('show');
+        successAlert.classList.remove('show');
+        loading.classList.add('show');
+
+        let data;
+        try {
+            const jsonStr = jsonData.value.trim();
+            if (!jsonStr) {
+                throw new Error('请提供JSON数据');
+            }
+            data = JSON.parse(jsonStr);
+        } catch (err) {
+            loading.classList.remove('show');
+            errorAlert.querySelector('span').textContent = 'JSON格式错误: ' + err.message;
+            errorAlert.classList.add('show');
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/batch-verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            loading.classList.remove('show');
+
+            if (result.success) {
+                displayResults(result);
+                resultSection.classList.add('show');
+            } else {
+                errorAlert.querySelector('span').textContent = result.message || '批量验证失败';
+                errorAlert.classList.add('show');
+            }
+        } catch (err) {
+            loading.classList.remove('show');
+            errorAlert.querySelector('span').textContent = '请求失败: ' + err.message;
+            errorAlert.classList.add('show');
+        }
+    });
+
+    function displayResults(result) {
+        document.getElementById('totalPatients').textContent = result.total_patients || 0;
+        document.getElementById('totalViolations').textContent = result.total_violations || 0;
+
+        let patientsWithViolations = 0;
+        const tbody = document.getElementById('patientsBody');
+        tbody.innerHTML = '';
+
+        (result.results || []).forEach(function(r) {
+            if (r.total_violations > 0) patientsWithViolations++;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${r.patient_id || ''}</td>
+                <td>${r.disease_code || ''}</td>
+                <td>${r.total_violations || 0}</td>
+                <td><a href="/ledger/${r.patient_id}">查看详情</a></td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        document.getElementById('patientsWithViolations').textContent = patientsWithViolations;
+    }
+});
+</script>
+{% endblock %}

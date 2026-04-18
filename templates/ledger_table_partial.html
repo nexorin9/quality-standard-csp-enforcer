@@ -1,0 +1,31 @@
+<!-- Ledger表格片段 - 供detail页include -->
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>规则ID</th>
+                <th>约束类型</th>
+                <th>严重程度</th>
+                <th>描述</th>
+                <th>违规项目</th>
+                <th>整改建议</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in violations %}
+            <tr>
+                <td>{{ v.constraint_id or '' }}</td>
+                <td>{{ v.constraint_type or '' }}</td>
+                <td>
+                    <span class="severity-badge {{ v.severity or 'warning' }}">
+                        {% if v.severity == 'critical' %}严重{% elif v.severity == 'major' %}主要{% else %}警告{% endif %}
+                    </span>
+                </td>
+                <td>{{ v.description or '' }}</td>
+                <td>{{ (v.violated_items or [])|join(', ') }}</td>
+                <td>{{ (v.recommendations or [])|join(', ') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

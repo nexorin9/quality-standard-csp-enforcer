@@ -1,0 +1,476 @@
+{
+  "rule_version": "1.0.0",
+  "last_updated": "2026-04-18",
+  "diseases": [
+    {
+      "disease_code": "I21.000",
+      "disease_name": "ST段抬高型心肌梗死（STEMI）",
+      "description": "ST段抬高型心肌梗死（STEMI）抗凝及抗血小板治疗质控标准",
+      "constraints": [
+        {
+          "constraint_id": "STEMI-001",
+          "constraint_type": "medication_contraindication",
+          "severity": "critical",
+          "description": "STEMI急性期禁用口服抗凝药物（华法林/NOAC）与双联抗血小板同时联用",
+          "forbidden_items": ["华法林", "利伐沙班", "达比加群", "阿哌沙班", "艾多沙班"],
+          "required_conditions": {
+            "diagnosis_codes": ["I21.000", "I21.001", "I21.002", "I21.003"]
+          },
+          "applicable_drugs": ["阿司匹林", "氯吡格雷", "替格瑞洛"],
+          "recommendations": [
+            "STEMI急性期优选双联抗血小板治疗（DAPT）",
+            "如合并房颤需抗凝，待病情稳定后（PCI后4周）再考虑三联治疗",
+            "请咨询心内科或临床药师"
+          ]
+        },
+        {
+          "constraint_id": "STEMI-002",
+          "constraint_type": "dosage_limit",
+          "severity": "major",
+          "description": "替罗非班最大日剂量不得超过推荐上限",
+          "forbidden_items": ["替罗非班"],
+          "applicable_drugs": ["替罗非班"],
+          "max_daily_dose": 0.42,
+          "dose_unit": "mg/kg",
+          "time_window_hours": 24,
+          "required_conditions": {
+            "diagnosis_codes": ["I21.000", "I21.001", "I21.002", "I21.003"]
+          },
+          "recommendations": [
+            "替罗非班用于PCI术中/术后抗血小板治疗",
+            "滴定剂量需监测血小板计数",
+            "如超过上限请复核剂量"
+          ]
+        }
+      ]
+    },
+    {
+      "disease_code": "NSTEMI",
+      "disease_name": "非ST段抬高型心肌梗死（NSTEMI）",
+      "description": "非ST段抬高型心肌梗死抗凝治疗质控标准",
+      "constraints": [
+        {
+          "constraint_id": "NSTEMI-001",
+          "constraint_type": "medication_contraindication",
+          "severity": "critical",
+          "description": "NSTEMI禁用溶栓治疗（发病24小时内）",
+          "forbidden_items": ["rt-PA", "阿替普酶", "尿激酶", "链激酶", "重组人尿激酶原"],
+          "required_conditions": {
+            "diagnosis_codes": ["I21.100", "I21.200", "I21.300", "I21.400"]
+          },
+          "applicable_drugs": [],
+          "recommendations": [
+            "NSTEMI优选保守治疗或PCI血运重建",
+            "溶栓仅适用于STEMI，不适用于NSTEMI",
+            "请改用抗凝+抗血小板保守治疗方案"
+          ]
+        }
+      ]
+    },
+    {
+      "disease_code": "Z01.801",
+      "disease_name": "围手术期抗菌药物预防性使用",
+      "description": "围手术期（清洁手术）预防性抗菌药物使用质控标准",
+      "constraints": [
+        {
+          "constraint_id": "SURG-001",
+          "constraint_type": "dosage_limit",
+          "severity": "major",
+          "description": "清洁手术预防性使用抗菌药物仅限术前一小时内单次使用，超疗程视为违规",
+          "forbidden_items": ["头孢呋辛", "头孢曲松", "头孢唑林", "克林霉素", "奥硝唑"],
+          "applicable_drugs": ["头孢呋辛", "头孢曲松", "头孢唑林", "克林霉素", "奥硝唑"],
+          "max_daily_dose": 1,
+          "dose_unit": "次",
+          "time_window_hours": 24,
+          "required_conditions": {
+            "diagnosis_codes": ["Z01.801", "Z01.802"]
+          },
+          "recommendations": [
+            "清洁手术：仅术前0.5-1小时内给药一次，术后无需继续使用",
+            "清洁-污染手术：可延长至24小时",
+            "污染/感染手术：根据药敏调整，不在此限制范围"
+          ]
+        },
+        {
+          "constraint_id": "SURG-002",
+          "constraint_type": "medication_contraindication",
+          "severity": "warning",
+          "description": "围手术期禁止使用替考拉宁作为预防性抗菌药物（仅限治疗性使用）",
+          "forbidden_items": ["替考拉宁"],
+          "required_conditions": {
+            "diagnosis_codes": ["Z01.801", "Z01.802", "Z01.803"]
+          },
+          "applicable_drugs": [],
+          "recommendations": [
+            "替考拉宁为万古霉素类抗菌药物，仅用于耐甲氧西林葡萄球菌（MRSA）感染治疗",
+            "围手术期预防性用药推荐：一代/二代头孢"
+          ]
+        }
+      ]
+    },
+    {
+      "disease_code": "E11.900",
+      "disease_name": "2型糖尿病",
+      "description": "2型糖尿病患者合并肾功能不全（eGFR<30）时禁用/慎用药物质控标准",
+      "constraints": [
+        {
+          "constraint_id": "DM-001",
+          "constraint_type": "medication_contraindication",
+          "severity": "critical",
+          "description": "eGFR<30ml/min/1.73m²的糖尿病患者禁用二甲双胍",
+          "forbidden_items": ["二甲双胍", "二甲双胍格列本脲", "吡格列酮二甲双胍"],
+          "required_conditions": {
+            "lab_conditions": [
+              {
+                "lab_test_name": "eGFR",
+                "threshold": 30,
+                "comparison_op": "<"
+              }
+            ]
+          },
+          "applicable_drugs": ["胰岛素", "利格列汀", "西格列汀"],
+          "recommendations": [
+            "eGFR<30禁用二甲双胍，以免发生乳酸性酸中毒",
+            "eGFR<45：利格列汀仍可使用（无需调整剂量）",
+            "eGFR<30：优先选用胰岛素或利格列汀",
+            "建议转内分泌科或肾内科调整降糖方案"
+          ]
+        },
+        {
+          "constraint_id": "DM-002",
+          "constraint_type": "medication_contraindication",
+          "severity": "major",
+          "description": "eGFR<30的糖尿病患者慎用磺脲类降糖药（低血糖风险增加）",
+          "forbidden_items": ["格列本脲", "格列美脲", "格列齐特", "格列吡嗪", "格列喹酮"],
+          "required_conditions": {
+            "lab_conditions": [
+              {
+                "lab_test_name": "eGFR",
+                "threshold": 30,
+                "comparison_op": "<"
+              }
+            ]
+          },
+          "applicable_drugs": ["胰岛素", "利格列汀"],
+          "recommendations": [
+            "eGFR<30患者使用磺脲类低血糖风险显著增加",
+            "建议换用胰岛素或DPP-4抑制剂（如利格列汀）",
+            "如必须使用，优先选择格列喹酮（主要经肝代谢）"
+          ]
+        },
+        {
+          "constraint_id": "DM-003",
+          "constraint_type": "lab_value_conflict",
+          "severity": "major",
+          "description": "SGLT-2抑制剂（降糖药）与eGFR<25冲突，禁用",
+          "forbidden_items": ["恩格列净", "卡格列净", "达格列净", "艾托格列净"],
+          "required_conditions": {
+            "lab_conditions": [
+              {
+                "lab_test_name": "eGFR",
+                "threshold": 25,
+                "comparison_op": "<"
+              }
+            ]
+          },
+          "applicable_drugs": ["胰岛素", "利格列汀"],
+          "recommendations": [
+            "eGFR<25的糖尿病患者禁用SGLT-2抑制剂",
+            "SGLT-2抑制剂在eGFR 25-45范围需限制剂量",
+            "建议换用其他降糖机制药物"
+          ]
+        }
+      ]
+    },
+    {
+      "disease_code": "K35.900",
+      "disease_name": "急性阑尾炎（穿孔后保守治疗）",
+      "description": "急性阑尾炎穿孔后保守抗感染治疗质控标准",
+      "constraints": [
+        {
+          "constraint_id": "APP-001",
+          "constraint_type": "medication_contraindication",
+          "severity": "critical",
+          "description": "急性阑尾炎穿孔保守治疗禁止使用单一喹诺酮类抗菌药物（耐药率高）",
+          "forbidden_items": ["左氧氟沙星", "氧氟沙星", "环丙沙星", "莫西沙星"],
+          "required_conditions": {
+            "diagnosis_codes": ["K35.900", "K35.001", "K35.002"]
+          },
+          "applicable_drugs": ["头孢曲松", "甲硝唑", "奥硝唑", "哌拉西林他唑巴坦"],
+          "recommendations": [
+            "阑尾炎穿孔后保守治疗推荐：头孢曲松+甲硝唑联合方案",
+            "如对β-内酰胺类过敏，可选用：奥硝唑+左氧氟沙星（联合方案，而非单用喹诺酮）",
+            "建议联系感染科会诊确定抗感染方案"
+          ]
+        },
+        {
+          "constraint_id": "APP-002",
+          "constraint_type": "dosage_limit",
+          "severity": "warning",
+          "description": "阑尾炎保守治疗甲硝唑最大日剂量限制",
+          "forbidden_items": ["甲硝唑"],
+          "applicable_drugs": ["甲硝唑"],
+          "max_daily_dose": 1.5,
+          "dose_unit": "g",
+          "time_window_hours": 24,
+          "required_conditions": {
+            "diagnosis_codes": ["K35.900", "K35.001", "K35.002", "K35.003"]
+          },
+          "recommendations": [
+            "甲硝唑成人常规剂量：0.5g q8h（24h 1.5g）",
+            "超剂量使用需评估感染严重程度",
+            "注意监测神经系统不良反应"
+          ]
+        }
+      ]
+    },
+    {
+      "disease_code": "I50.900",
+      "disease_name": "心力衰竭（慢性心力衰竭急性加重）",
+      "description": "心力衰竭患者容量管理及洋地黄类药物使用质控标准",
+      "constraints": [
+        {
+          "constraint_id": "HF-001",
+          "constraint_type": "medication_contraindication",
+          "severity": "critical",
+          "description": "心力衰竭患者急性加重期合并低钾血症（血钾<3.5mmol/L）时禁用洋地黄",
+          "forbidden_items": ["地高辛", "毛花苷C", "去乙酰毛花苷"],
+          "required_conditions": {
+            "lab_conditions": [
+              {
+                "lab_test_name": "血钾",
+                "threshold": 3.5,
+                "comparison_op": "<"
+              }
+            ]
+          },
+          "applicable_drugs": ["多巴酚丁胺", "米力农", "左西孟旦"],
+          "recommendations": [
+            "低钾血症时使用洋地黄容易诱发心律失常（致命风险）",
+            "先纠正低钾血症，再评估是否使用洋地黄",
+            "建议优先纠正电解质后重新评估"
+          ]
+        },
+        {
+          "constraint_id": "HF-002",
+          "constraint_type": "lab_value_conflict",
+          "severity": "major",
+          "description": "洋地黄与利尿剂（袢利尿剂）联用时需监测地高辛血药浓度",
+          "forbidden_items": ["地高辛"],
+          "required_conditions": {
+            "diagnosis_codes": ["I50.900", "I50.001", "I50.100", "I50.900x001"]
+          },
+          "applicable_drugs": ["呋塞米", "托拉塞米", "布美他尼"],
+          "recommendations": [
+            "袢利尿剂可导致地高辛血药浓度升高",
+            "联合使用时须监测地高辛血药浓度（目标：0.5-0.9ng/mL）",
+            "注意监测心律变化（洋地黄中毒表现）"
+          ]
+        },
+        {
+          "constraint_id": "HF-003",
+          "constraint_type": "dosage_limit",
+          "severity": "major",
+          "description": "急性心力衰竭袢利尿剂（呋塞米）单次最大剂量限制",
+          "forbidden_items": ["呋塞米"],
+          "applicable_drugs": ["呋塞米"],
+          "max_daily_dose": 200,
+          "dose_unit": "mg",
+          "time_window_hours": 24,
+          "required_conditions": {
+            "diagnosis_codes": ["I50.900", "I50.001", "I50.100"]
+          },
+          "recommendations": [
+            "呋塞米静脉推注常规单次剂量：20-40mg",
+            "急性心衰最大单次剂量一般不超过200mg/日（静脉）",
+            "如需更大剂量应考虑持续泵入或加用托拉塞米",
+            "大剂量使用时需密切监测电解质和肾功能"
+          ]
+        }
+      ]
+    },
+    {
+      "disease_code": "I63.900",
+      "disease_name": "急性脑梗死（缺血性卒中）",
+      "description": "急性缺血性卒中rt-PA静脉溶栓治疗时间窗质控标准",
+      "constraints": [
+        {
+          "constraint_id": "STROKE-001",
+          "constraint_type": "time_window",
+          "severity": "critical",
+          "description": "急性缺血性卒中rt-PA溶栓须在发病6小时内使用，超窗禁用",
+          "forbidden_items": ["rt-PA", "阿替普酶", "尿激酶", "重组组织型纤溶酶原激活剂"],
+          "required_conditions": {
+            "diagnosis_codes": ["I63.900", "I63.000", "I63.100", "I63.200", "I63.300", "I63.400", "I63.500", "I63.600", "I63.800", "I63.900x001"]
+          },
+          "time_window_hours": 6,
+          "recommendations": [
+            "rt-PA静脉溶栓时间窗：发病4.5小时内（3小时内给药为优）",
+            "发病6小时内的急性缺血性卒中可考虑rt-PA溶栓",
+            "发病超过6小时禁止使用rt-PA（出血风险大于获益）",
+            "发病4.5-6小时需评估影像学ASPECTS评分和侧支循环",
+            "如超窗可考虑机械取栓（发病24小时内前循环大血管闭塞）",
+            "请神经内科急会诊评估"
+          ]
+        },
+        {
+          "constraint_id": "STROKE-002",
+          "constraint_type": "medication_contraindication",
+          "severity": "critical",
+          "description": "急性缺血性卒中急性期（发病72小时内）禁止使用非必要抗凝治疗",
+          "forbidden_items": ["华法林", "利伐沙班", "达比加群", "阿哌沙班", "艾多沙班", "低分子肝素"],
+          "required_conditions": {
+            "diagnosis_codes": ["I63.900", "I63.000", "I63.100", "I63.200", "I63.300", "I63.400", "I63.500", "I63.600", "I63.800"]
+          },
+          "applicable_drugs": ["阿司匹林", "氯吡格雷"],
+          "recommendations": [
+            "急性期优选抗血小板治疗（阿司匹林/氯吡格雷）",
+            "如合并房颤需抗凝，建议推迟至急性期后（一般2周后）",
+            "非心源性缺血性卒中急性期禁用直接口服抗凝药",
+            "请神经内科会诊确定抗凝时机"
+          ]
+        }
+      ]
+    },
+    {
+      "disease_code": "J18.900",
+      "disease_name": "社区获得性肺炎（CAP）",
+      "description": "社区获得性肺炎抗菌药物使用质控标准",
+      "constraints": [
+        {
+          "constraint_id": "CAP-001",
+          "constraint_type": "medication_contraindication",
+          "severity": "warning",
+          "description": "社区获得性肺炎轻症（CURB-65≤1）首选口服抗菌药物，禁用静脉抗菌药物作为初始治疗",
+          "forbidden_items": ["头孢曲松", "头孢哌酮", "哌拉西林他唑巴坦", "亚胺培南", "美罗培南", "万古霉素"],
+          "required_conditions": {
+            "diagnosis_codes": ["J18.900", "J18.000", "J18.100", "J18.200", "J18.800", "J18.900x001"]
+          },
+          "applicable_drugs": ["阿莫西林", "阿莫西林克拉维酸", "头孢克肟", "左氧氟沙星", "莫西沙星"],
+          "recommendations": [
+            "轻症CAP（CURB-65≤1）：推荐口服喹诺酮或β-内酰胺类",
+            "重症CAP（CURB-65≥2）：静脉抗菌药物联合治疗",
+            "抗菌药物选择应参考当地药敏数据和抗菌药物管理政策",
+            "经验性抗菌药物覆盖常见病原体：肺炎链球菌、流感嗜血杆菌、支原体",
+            "请感染科会诊确定方案"
+          ]
+        },
+        {
+          "constraint_id": "CAP-002",
+          "constraint_type": "dosage_limit",
+          "severity": "major",
+          "description": "喹诺酮类抗菌药物（莫西沙星/左氧氟沙星）用于CAP时需单药使用，禁止联用",
+          "forbidden_items": ["莫西沙星", "左氧氟沙星", "环丙沙星"],
+          "required_conditions": {
+            "diagnosis_codes": ["J18.900", "J18.000", "J18.100", "J18.200", "J18.800"]
+          },
+          "applicable_drugs": ["莫西沙星", "左氧氟沙星"],
+          "max_daily_dose": 1,
+          "dose_unit": "次",
+          "time_window_hours": 24,
+          "recommendations": [
+            "喹诺酮类抗菌药物为浓度依赖性抗生素，每日一次足剂量使用",
+            "莫西沙星：400mg qd；左氧氟沙星：500-750mg qd",
+            "禁止在同一治疗方案中重复使用两种喹诺酮类药物",
+            "如需联合用药，应选择不同类别抗菌药物（如联合β-内酰胺类）",
+            "注意喹诺酮类抗菌药物的QT间期延长风险"
+          ]
+        }
+      ]
+    },
+    {
+      "disease_code": "N17.900",
+      "disease_name": "急性肾损伤（AKI）",
+      "description": "急性肾损伤患者肾毒性药物使用质控标准",
+      "constraints": [
+        {
+          "constraint_id": "AKI-001",
+          "constraint_type": "medication_contraindication",
+          "severity": "critical",
+          "description": "急性肾损伤（AKI）患者禁用肾毒性药物（造影剂、部分抗菌药物）",
+          "forbidden_items": ["碘普罗胺", "碘海醇", "碘克沙醇", "钆双胺", "庆大霉素", "万古霉素", "两性霉素B"],
+          "required_conditions": {
+            "diagnosis_codes": ["N17.900", "N17.000", "N17.100", "N17.200", "N17.800", "N17.900x001"]
+          },
+          "applicable_drugs": [],
+          "recommendations": [
+            "AKI患者禁止使用碘造影剂进行增强CT/血管造影",
+            "如必须行造影检查，评估获益与风险后可在肾脏科指导下使用低肾毒性造影剂",
+            "AKI患者使用万古霉素需监测血药浓度并调整剂量",
+            "氨基糖苷类抗菌药物（庆大霉素等）AKI期间禁用",
+            "请肾内科会诊评估肾功能及用药方案"
+          ]
+        },
+        {
+          "constraint_id": "AKI-002",
+          "constraint_type": "lab_value_conflict",
+          "severity": "critical",
+          "description": "AKI患者eGFR急剧下降时（eGFR<30）禁用影响肾血流量的药物",
+          "forbidden_items": ["血管紧张素转换酶抑制剂", "ACE抑制剂", "卡托普利", "贝那普利", "培哚普利", "血管紧张素II受体拮抗剂", "ARB", "厄贝沙坦", "缬沙坦", "氯沙坦", "呋塞米", "呋喃苯胺酸"],
+          "required_conditions": {
+            "lab_conditions": [
+              {
+                "lab_test_name": "eGFR",
+                "threshold": 30,
+                "comparison_op": "<"
+              }
+            ]
+          },
+          "applicable_drugs": [],
+          "recommendations": [
+            "eGFR<30时，ACEI/ARB类药物可导致肾功能进一步恶化",
+            "利尿剂（呋塞米）在AKI少尿期效果有限，且可能加重肾损伤",
+            "如确需使用降压药或利尿剂，应在肾内科指导下使用",
+            "AKI治疗以病因治疗为主，支持治疗为辅",
+            "必要时考虑肾脏替代治疗（血液透析/CRRT）"
+          ]
+        }
+      ]
+    },
+    {
+      "disease_code": "O82.900",
+      "disease_name": "剖宫产术（子宫下段横切口）",
+      "description": "剖宫产术中缩宫素使用质控标准",
+      "constraints": [
+        {
+          "constraint_id": "CS-001",
+          "constraint_type": "dosage_limit",
+          "severity": "critical",
+          "description": "剖宫产术中缩宫素最大日剂量不得超过20U（预防产后出血一线用药上限）",
+          "forbidden_items": ["缩宫素", "催产素"],
+          "applicable_drugs": ["缩宫素"],
+          "max_daily_dose": 20,
+          "dose_unit": "U",
+          "time_window_hours": 24,
+          "required_conditions": {
+            "diagnosis_codes": ["O82.900", "O82.000", "O82.100", "O82.200", "O80.900", "O80.800"]
+          },
+          "recommendations": [
+            "缩宫素用于剖宫产术中及产后止血：胎儿取出后子宫体注射5-10U",
+            "如需维持治疗：5-10U加入500mL晶体液中持续静脉滴注（≤20U/24h）",
+            "单次最大剂量不超过10U（大剂量可能诱发子宫强直收缩）",
+            "麦角新碱/米索前列醇作为二线用药",
+            "如缩宫素效果不佳或存在禁忌，考虑其他宫缩剂"
+          ]
+        },
+        {
+          "constraint_id": "CS-002",
+          "constraint_type": "medication_contraindication",
+          "severity": "major",
+          "description": "剖宫产术中禁止同时使用缩宫素和麦角新碱（子宫强直收缩风险）",
+          "forbidden_items": ["麦角新碱", "马来酸麦角新碱", "甲麦角新碱"],
+          "required_conditions": {
+            "diagnosis_codes": ["O82.900", "O82.000", "O82.100", "O82.200"]
+          },
+          "applicable_drugs": ["缩宫素"],
+          "recommendations": [
+            "缩宫素和麦角新碱联用可能诱发子宫强直收缩和胎儿窘迫",
+            "如需使用麦角新碱，应在缩宫素停药后至少30分钟再给药",
+            "麦角新碱仅用于产后出血二线治疗（子宫收缩乏力保守治疗失败后）",
+            "产科医生评估后方可决定用药时机"
+          ]
+        }
+      ]
+    }
+  ]
+}

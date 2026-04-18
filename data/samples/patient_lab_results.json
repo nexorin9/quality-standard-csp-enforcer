@@ -1,0 +1,135 @@
+{
+  "patients": [
+    {
+      "patient_id": "P001",
+      "name": "张伟",
+      "lab_results": [
+        {
+          "lab_test_name": "eGFR",
+          "lab_test_code": "eGFR",
+          "value": 85,
+          "unit": "ml/min/1.73m²",
+          "reference_range": "≥90",
+          "collection_time": "2026-04-18T06:30:00",
+          "note": "肌酐清除率正常"
+        },
+        {
+          "lab_test_name": "血钾",
+          "lab_test_code": "K",
+          "value": 4.2,
+          "unit": "mmol/L",
+          "reference_range": "3.5-5.3",
+          "collection_time": "2026-04-18T06:30:00"
+        },
+        {
+          "lab_test_name": "血小板计数",
+          "lab_test_code": "PLT",
+          "value": 180,
+          "unit": "×10⁹/L",
+          "reference_range": "100-300",
+          "collection_time": "2026-04-18T06:30:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P002",
+      "name": "王芳",
+      "lab_results": [
+        {
+          "lab_test_name": "eGFR",
+          "lab_test_code": "eGFR",
+          "value": 25,
+          "unit": "ml/min/1.73m²",
+          "reference_range": "≥90",
+          "collection_time": "2026-04-18T08:00:00",
+          "note": "eGFR<30，糖尿病肾病IV期"
+        },
+        {
+          "lab_test_name": "血钾",
+          "lab_test_code": "K",
+          "value": 3.0,
+          "unit": "mmol/L",
+          "reference_range": "3.5-5.3",
+          "collection_time": "2026-04-18T08:00:00",
+          "note": "低钾血症"
+        },
+        {
+          "lab_test_name": "地高辛血药浓度",
+          "lab_test_code": "DIG",
+          "value": 0.8,
+          "unit": "ng/mL",
+          "reference_range": "0.5-0.9",
+          "collection_time": "2026-04-18T11:00:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P003",
+      "name": "李强",
+      "lab_results": [
+        {
+          "lab_test_name": "白细胞计数",
+          "lab_test_code": "WBC",
+          "value": 12.5,
+          "unit": "×10⁹/L",
+          "reference_range": "3.5-9.5",
+          "collection_time": "2026-04-18T11:30:00",
+          "note": "白细胞升高，提示感染"
+        },
+        {
+          "lab_test_name": "中性粒细胞比例",
+          "lab_test_code": "NEUT%",
+          "value": 78,
+          "unit": "%",
+          "reference_range": "40-75",
+          "collection_time": "2026-04-18T11:30:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P004",
+      "name": "陈静",
+      "lab_results": [
+        {
+          "lab_test_name": "eGFR",
+          "lab_test_code": "eGFR",
+          "value": 45,
+          "unit": "ml/min/1.73m²",
+          "reference_range": "≥60",
+          "collection_time": "2026-04-18T07:30:00",
+          "note": "eGFR轻度下降"
+        },
+        {
+          "lab_test_name": "血钾",
+          "lab_test_code": "K",
+          "value": 4.0,
+          "unit": "mmol/L",
+          "reference_range": "3.5-5.3",
+          "collection_time": "2026-04-18T07:30:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P005",
+      "name": "刘洋",
+      "lab_results": [
+        {
+          "lab_test_name": "白细胞计数",
+          "lab_test_code": "WBC",
+          "value": 6.5,
+          "unit": "×10⁹/L",
+          "reference_range": "3.5-9.5",
+          "collection_time": "2026-04-18T06:00:00"
+        },
+        {
+          "lab_test_name": "中性粒细胞比例",
+          "lab_test_code": "NEUT%",
+          "value": 65,
+          "unit": "%",
+          "reference_range": "40-75",
+          "collection_time": "2026-04-18T06:00:00"
+        }
+      ]
+    }
+  ]
+}

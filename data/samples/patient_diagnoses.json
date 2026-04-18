@@ -1,0 +1,76 @@
+{
+  "patients": [
+    {
+      "patient_id": "P001",
+      "name": "张伟",
+      "diagnoses": [
+        {
+          "diagnosis_code": "I21.000",
+          "diagnosis_name": "ST段抬高型心肌梗死（STEMI）",
+          "diagnosis_type": "PRIMARY",
+          "diagnosis_time": "2026-04-18T07:00:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P002",
+      "name": "王芳",
+      "diagnoses": [
+        {
+          "diagnosis_code": "I50.900",
+          "diagnosis_name": "心力衰竭",
+          "diagnosis_type": "PRIMARY",
+          "diagnosis_time": "2026-04-18T09:30:00"
+        },
+        {
+          "diagnosis_code": "E11.900",
+          "diagnosis_name": "2型糖尿病",
+          "diagnosis_type": "COMPLICATION",
+          "diagnosis_time": "2026-04-18T09:30:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P003",
+      "name": "李强",
+      "diagnoses": [
+        {
+          "diagnosis_code": "K35.900",
+          "diagnosis_name": "急性阑尾炎（穿孔后保守治疗）",
+          "diagnosis_type": "PRIMARY",
+          "diagnosis_time": "2026-04-18T12:00:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P004",
+      "name": "陈静",
+      "diagnoses": [
+        {
+          "diagnosis_code": "I50.900",
+          "diagnosis_name": "心力衰竭",
+          "diagnosis_type": "PRIMARY",
+          "diagnosis_time": "2026-04-18T08:00:00"
+        },
+        {
+          "diagnosis_code": "E11.900",
+          "diagnosis_name": "2型糖尿病",
+          "diagnosis_type": "COMPLICATION",
+          "diagnosis_time": "2026-04-18T08:00:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P005",
+      "name": "刘洋",
+      "diagnoses": [
+        {
+          "diagnosis_code": "Z01.801",
+          "diagnosis_name": "围手术期抗菌药物预防性使用（膝关节置换术）",
+          "diagnosis_type": "PRIMARY",
+          "diagnosis_time": "2026-04-18T07:00:00"
+        }
+      ]
+    }
+  ]
+}

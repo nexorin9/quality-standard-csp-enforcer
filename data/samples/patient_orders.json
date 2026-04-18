@@ -1,0 +1,176 @@
+{
+  "patients": [
+    {
+      "patient_id": "P001",
+      "name": "张伟",
+      "age": 68,
+      "gender": "M",
+      "orders": [
+        {
+          "order_id": "ORD001",
+          "drug_code": "N05BA06",
+          "drug_name": "氯吡格雷",
+          "dosage": 75,
+          "dosage_unit": "mg",
+          "route": "口服",
+          "department": "心内科",
+          "doctor": "李明",
+          "order_time": "2026-04-18T08:30:00"
+        },
+        {
+          "order_id": "ORD002",
+          "drug_code": "N02BA01",
+          "drug_name": "阿司匹林",
+          "dosage": 100,
+          "dosage_unit": "mg",
+          "route": "口服",
+          "department": "心内科",
+          "doctor": "李明",
+          "order_time": "2026-04-18T08:30:00"
+        },
+        {
+          "order_id": "ORD003",
+          "drug_code": "B01AA03",
+          "drug_name": "华法林",
+          "dosage": 3,
+          "dosage_unit": "mg",
+          "route": "口服",
+          "department": "心内科",
+          "doctor": "李明",
+          "order_time": "2026-04-18T08:31:00"
+        },
+        {
+          "order_id": "ORD004",
+          "drug_code": "L01BB04",
+          "drug_name": "替罗非班",
+          "dosage": 0.5,
+          "dosage_unit": "mg/kg",
+          "route": "静脉泵入",
+          "department": "心内科",
+          "doctor": "李明",
+          "order_time": "2026-04-18T09:00:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P002",
+      "name": "王芳",
+      "age": 62,
+      "gender": "F",
+      "orders": [
+        {
+          "order_id": "ORD005",
+          "drug_code": "A10BA02",
+          "drug_name": "二甲双胍",
+          "dosage": 500,
+          "dosage_unit": "mg",
+          "route": "口服",
+          "department": "内分泌科",
+          "doctor": "张华",
+          "order_time": "2026-04-18T09:00:00"
+        },
+        {
+          "order_id": "ORD006",
+          "drug_code": "C03CA01",
+          "drug_name": "呋塞米",
+          "dosage": 250,
+          "dosage_unit": "mg",
+          "route": "静脉推注",
+          "department": "心内科",
+          "doctor": "王强",
+          "order_time": "2026-04-18T10:00:00"
+        },
+        {
+          "order_id": "ORD007",
+          "drug_code": "C01AA05",
+          "drug_name": "地高辛",
+          "dosage": 0.25,
+          "dosage_unit": "mg",
+          "route": "口服",
+          "department": "心内科",
+          "doctor": "王强",
+          "order_time": "2026-04-18T10:05:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P003",
+      "name": "李强",
+      "age": 45,
+      "gender": "M",
+      "orders": [
+        {
+          "order_id": "ORD008",
+          "drug_code": "J01MA01",
+          "drug_name": "左氧氟沙星",
+          "dosage": 500,
+          "dosage_unit": "mg",
+          "route": "静脉滴注",
+          "department": "消化内科",
+          "doctor": "赵军",
+          "order_time": "2026-04-18T14:00:00"
+        },
+        {
+          "order_id": "ORD009",
+          "drug_code": "J01XD01",
+          "drug_name": "甲硝唑",
+          "dosage": 1.5,
+          "dosage_unit": "g",
+          "route": "静脉滴注",
+          "department": "消化内科",
+          "doctor": "赵军",
+          "order_time": "2026-04-18T14:30:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P004",
+      "name": "陈静",
+      "age": 58,
+      "gender": "F",
+      "orders": [
+        {
+          "order_id": "ORD010",
+          "drug_code": "A10BH02",
+          "drug_name": "西格列汀",
+          "dosage": 100,
+          "dosage_unit": "mg",
+          "route": "口服",
+          "department": "内分泌科",
+          "doctor": "张华",
+          "order_time": "2026-04-18T08:00:00"
+        },
+        {
+          "order_id": "ORD011",
+          "drug_code": "C03CA01",
+          "drug_name": "呋塞米",
+          "dosage": 80,
+          "dosage_unit": "mg",
+          "route": "口服",
+          "department": "心内科",
+          "doctor": "王强",
+          "order_time": "2026-04-18T08:15:00"
+        }
+      ]
+    },
+    {
+      "patient_id": "P005",
+      "name": "刘洋",
+      "age": 55,
+      "gender": "M",
+      "orders": [
+        {
+          "order_id": "ORD012",
+          "drug_code": "J01GB06",
+          "drug_name": "替考拉宁",
+          "dosage": 400,
+          "dosage_unit": "mg",
+          "route": "静脉滴注",
+          "department": "骨科",
+          "doctor": "孙伟",
+          "order_time": "2026-04-18T07:30:00"
+        }
+      ]
+    }
+  ]
+}
